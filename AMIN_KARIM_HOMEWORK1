@@ -1,0 +1,22 @@
+def next_greater_element(arr):
+    stack = []
+    result = [-1] * len(arr)  # Initialize the result array with -1
+    
+    # Traverse the array from right to left
+    for i in range(len(arr) - 1, -1, -1):
+        # Pop elements that are less than or equal to the current element
+        while stack and stack[-1] <= arr[i]:
+            stack.pop()
+        
+        # If the stack is not empty, the top of the stack is the next greater element
+        if stack:
+            result[i] = stack[-1]
+        
+        # Push the current element onto the stack
+        stack.append(arr[i])
+    
+    return result
+
+# Test the function
+arr = [2, 1, 4, 3]
+print(next_greater_element(arr))
