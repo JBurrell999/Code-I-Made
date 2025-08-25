@@ -4,30 +4,25 @@ class TreeNode:
         self.left = left
         self.right = right
 
-class Solution(object):
-    def deleteNode(self, root, key):
-        root = [5,3,6,2,4,7]
-        key = 3
+class Solution:
+    def deleteNode(self, root: TreeNode, key: int) -> TreeNode:
         if not root:
-            return root
+            return None
+
         if key < root.val:
             root.left = self.deleteNode(root.left, key)
         elif key > root.val:
             root.right = self.deleteNode(root.right, key)
         else:
-            if not root.left and not root.right:
-                return None
             if not root.left:
                 return root.right
-            elif not root.right:
+            if not root.right:
                 return root.left
-            temp = self.findMin(root.right)
+            succ = root.right
+            while succ.left:
+                succ = succ.left
+            root.val = succ.val
+            root.right = self.deleteNode(root.right, succ.val)
 
-            root.val = temp.val
-            root.right = self.deleteNode(root.right, temp.val)
         return root
 
-    def findMin(self, node):
-        while node.left:
-            node = node.left
-        return node
